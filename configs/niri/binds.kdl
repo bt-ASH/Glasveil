@@ -140,8 +140,8 @@ binds {
     Mod+Ctrl+C { set-column-width "+5%"; }
 
     // 微调窗口高度与重置 / Fine-tune window height & reset
-    Mod+Shift+K { set-window-height "-4%"; }
-    Mod+Shift+J { set-window-height "+4%"; }
+    Mod+Ctrl+K { set-window-height "-4%"; }
+    Mod+Ctrl+J { set-window-height "+4%"; }
     Mod+Shift+Equal { reset-window-height; }
 
     // 将相邻窗口合并入当前列 / Consume adjacent window into current column

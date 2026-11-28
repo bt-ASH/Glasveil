@@ -31,17 +31,17 @@ palette = 'colors'
 
 [palettes.colors]
 mustard = '#af8700'
-color_orange = '#dbc2ae'
+color_orange = '#cdbdff'
 color_fg0 = '#ffffff'
-color_fg1 = '#1d1b1a'
-color_purple = '#2f301e'
-color_bg3 = '#675d55'
+color_fg1 = '#1c1b21'
+color_purple = '#ffd3ee'
+color_bg3 = '#625882'
 color_green = '#ffffff'
-color_bg1 = '#ebddd3'
-color_blue = '#dbc2ae'
-color_red = '#6e5b4a'
-color_aqua = '#4e453d'
-color_yellow = '#5f604b'
+color_bg1 = '#daceff'
+color_blue = '#cdbdff'
+color_red = '#351584'
+color_aqua = '#423961'
+color_yellow = '#5d0250'
 
 [os]
 disabled = false

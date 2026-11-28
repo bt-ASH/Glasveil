@@ -1,7 +1,7 @@
 layout {
     focus-ring {
         width 2
-        active-color "#6e5b4a"
+        active-color "#351584"
         inactive-color "transparent"
         urgent-color "#ba1a1a"
     }
@@ -11,22 +11,22 @@ layout {
         spread 6
         offset x=0 y=0
         draw-behind-window false
-        color "#6e5b4a95"
+        color "#35158495"
         inactive-color "#00000045"
     }
     tab-indicator {
-        active-color "#6e5b4a"
-        inactive-color "#d0b8a4"
+        active-color "#351584"
+        inactive-color "#4c329b"
         urgent-color "#ba1a1a"
     }
     insert-hint {
-        color "#6e5b4a80"
+        color "#35158480"
     }
 }
 
 recent-windows {
     highlight {
-        active-color "#fff8f5"
+        active-color "#fdf7ff"
         urgent-color "#ba1a1a"
     }
 }
