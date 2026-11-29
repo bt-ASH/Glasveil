@@ -285,7 +285,9 @@ binds {
     Mod+P { screenshot-screen; }
 
     // 截取当前活动窗口 / Active window screenshot
-    Alt+Print { screenshot-window; }
+    Alt+P { screenshot-window; }
+    // 窗口截图并进入 satty 标注 / Window screenshot + satty annotate
+    Alt+Shift+P { spawn "~/.config/niri/scripts/edit-screenshot-window.sh"; }
 
     // -------------------------------------------------------------------------
     // 9. 个人附加绑定 / Personal Extras (warpd / matugen / 按键显示 等)

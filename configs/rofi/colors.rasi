@@ -9,22 +9,22 @@
  */
 
 * {
-    bg:                     #f2ecf6e6;   /* surface_container + 90% */
-    bg-alt:                 #ece6f0f2;   /* surface_container_high */
-    surface:                #e6e0eaff;   /* surface_container_highest */
-    primary:                #351584ff;
-    primary-soft:           #3515841f;
+    bg:                     #f3ecf3e6;   /* surface_container + 90% */
+    bg-alt:                 #eee6edf2;   /* surface_container_high */
+    surface:                #e8e0e7ff;   /* surface_container_highest */
+    primary:                #320b54ff;
+    primary-soft:           #320b541f;
     on-primary:             #ffffffff;
     on-primary-muted:       #ffffffa6;
-    primary-container:      #4c329bff;
-    on-primary-container:   #e5daffff;
-    secondary:              #625882ff;
-    secondary-container:    #daceffff;
-    on-secondary-container: #423961ff;
-    tertiary:               #5d0250ff;
-    text:                   #1c1b21ff;
-    muted:                  #484552ff;
-    outline:                #cac4d4ff;
+    primary-container:      #49256bff;
+    on-primary-container:   #deb9ffff;
+    secondary:              #685876ff;
+    secondary-container:    #edd8fcff;
+    on-secondary-container: #4f405dff;
+    tertiary:               #46052dff;
+    text:                   #1e1a1fff;
+    muted:                  #4b444fff;
+    outline:                #cdc3d0ff;
     error:                  #ba1a1aff;
     on-error:               #ffffffff;
 }

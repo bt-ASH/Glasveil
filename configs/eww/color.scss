@@ -1,18 +1,18 @@
 /* ===== matugen dynamic colors (same source as waybar/colors.css) ===== */
 
-$background: #fdf7ff;
+$background: #fff7fe;
 
 $error: #ba1a1a;
 
 $error_container: #ffdad6;
 
-$inverse_on_surface: #f4eff8;
+$inverse_on_surface: #f6eef5;
 
-$inverse_primary: #cdbdff;
+$inverse_primary: #ddb7ff;
 
-$inverse_surface: #322f37;
+$inverse_surface: #332f34;
 
-$on_background: #1c1b21;
+$on_background: #1e1a1f;
 
 $on_error: #ffffff;
 
@@ -20,124 +20,124 @@ $on_error_container: #410002;
 
 $on_primary: #ffffff;
 
-$on_primary_container: #e5daff;
+$on_primary_container: #deb9ff;
 
-$on_primary_fixed: #1f005f;
+$on_primary_fixed: #2c024e;
 
-$on_primary_fixed_variant: #4c329b;
+$on_primary_fixed_variant: #5a367c;
 
 $on_secondary: #ffffff;
 
-$on_secondary_container: #423961;
+$on_secondary_container: #4f405d;
 
-$on_secondary_fixed: #1e153b;
+$on_secondary_fixed: #231630;
 
-$on_secondary_fixed_variant: #4a4169;
+$on_secondary_fixed_variant: #50415e;
 
-$on_surface: #1c1b21;
+$on_surface: #1e1a1f;
 
-$on_surface_variant: #484552;
+$on_surface_variant: #4b444f;
 
 $on_tertiary: #ffffff;
 
-$on_tertiary_container: #ffd3ee;
+$on_tertiary_container: #ffb1d4;
 
-$on_tertiary_fixed: #3a0031;
+$on_tertiary_fixed: #3d0026;
 
-$on_tertiary_fixed_variant: #7a2269;
+$on_tertiary_fixed_variant: #742d53;
 
-$outline: #797583;
+$outline: #7c7480;
 
-$outline_variant: #cac4d4;
+$outline_variant: #cdc3d0;
 
-$primary: #351584;
+$primary: #320b54;
 
-$primary_container: #4c329b;
+$primary_container: #49256b;
 
-$primary_fixed: #e7deff;
+$primary_fixed: #f0dbff;
 
-$primary_fixed_dim: #cdbdff;
+$primary_fixed_dim: #ddb7ff;
 
 $scrim: #000000;
 
-$secondary: #625882;
+$secondary: #685876;
 
-$secondary_container: #daceff;
+$secondary_container: #edd8fc;
 
-$secondary_fixed: #e7deff;
+$secondary_fixed: #f0dbff;
 
-$secondary_fixed_dim: #ccc0f0;
+$secondary_fixed_dim: #d4bfe2;
 
 $shadow: #000000;
 
-$source_color: #4c329b;
+$source_color: #49256b;
 
-$surface: #fdf7ff;
+$surface: #fff7fe;
 
-$surface_bright: #fdf7ff;
+$surface_bright: #fff7fe;
 
-$surface_container: #f2ecf6;
+$surface_container: #f3ecf3;
 
-$surface_container_high: #ece6f0;
+$surface_container_high: #eee6ed;
 
-$surface_container_highest: #e6e0ea;
+$surface_container_highest: #e8e0e7;
 
-$surface_container_low: #f7f1fb;
+$surface_container_low: #f9f1f8;
 
 $surface_container_lowest: #ffffff;
 
-$surface_dim: #ddd8e2;
+$surface_dim: #dfd8df;
 
-$surface_tint: #644cb5;
+$surface_tint: #734e96;
 
-$surface_variant: #e6e0f0;
+$surface_variant: #eadfed;
 
-$tertiary: #5d0250;
+$tertiary: #46052d;
 
-$tertiary_container: #792168;
+$tertiary_container: #611d43;
 
-$tertiary_fixed: #ffd7ef;
+$tertiary_fixed: #ffd8e7;
 
-$tertiary_fixed_dim: #ffade5;
+$tertiary_fixed_dim: #ffafd3;
 
 
 /* ===== semantic aliases for eww bar ===== */
-$background-light: #ece6f0;
-$foreground: #1c1b21;
-$blue: #351584;
-$pink: #5d0250;
+$background-light: #eee6ed;
+$foreground: #1e1a1f;
+$blue: #320b54;
+$pink: #46052d;
 
 /* ===== Noctalia capsule colors (mirror Nyxuri noctalia-config.toml [bar.bar]) =====
  * capsule fill = surface_variant @ 0.79 / border = outline / foreground = secondary
  * bar background = fully transparent, each module becomes a capsule
  */
-$capsule_bg: rgba(230, 224, 240, 0.79);
-$capsule_border: #797583;
-$capsule_fg: #625882;
+$capsule_bg: rgba(234, 223, 237, 0.79);
+$capsule_border: #7c7480;
+$capsule_fg: #685876;
 
 /* ===== workspace selection (A: primary tint pill + primary text) ===== */
-$ws_sel_bg:       rgba(53, 21, 132, 0.22);
-$ws_sel_bg_hover: rgba(53, 21, 132, 0.32);
-$ws_hover_bg:     rgba(53, 21, 132, 0.10);
-$ws_flash_bg:     rgba(53, 21, 132, 0.55);
-$ws_sel_fg:       #351584;
+$ws_sel_bg:       rgba(50, 11, 84, 0.22);
+$ws_sel_bg_hover: rgba(50, 11, 84, 0.32);
+$ws_hover_bg:     rgba(50, 11, 84, 0.10);
+$ws_flash_bg:     rgba(50, 11, 84, 0.55);
+$ws_sel_fg:       #320b54;
 
 /* ===== module colors (mirror waybar style.css) ===== */
-$mode-color: #5d0250;
-$playerctl-color: #625882;
-$clock-color: #351584;
-$cpu-color: #351584;
-$memory-color: #625882;
-$temperature-color: #5d0250;
+$mode-color: #46052d;
+$playerctl-color: #685876;
+$clock-color: #320b54;
+$cpu-color: #320b54;
+$memory-color: #685876;
+$temperature-color: #46052d;
 $temperature-critical-color: #ba1a1a;
-$battery-color: #351584;
-$battery-charging-color: #351584;
+$battery-color: #320b54;
+$battery-charging-color: #320b54;
 $battery-warning-color: #ba1a1a;
 $battery-critical-color: #ba1a1a;
-$network-color: #351584;
+$network-color: #320b54;
 $network-disconnected-color: #ba1a1a;
-$pulseaudio-color: #5d0250;
+$pulseaudio-color: #46052d;
 $pulseaudio-muted-color: #ba1a1a;
-$backlight-color: #5d0250;
-$power-color: #351584;
-$workspaces-color: #1c1b21;
+$backlight-color: #46052d;
+$power-color: #320b54;
+$workspaces-color: #1e1a1f;

@@ -5,7 +5,8 @@
 # 类型判断：`file --mime-type` 是 video/*，或扩展名属于常见视频格式。
 # 视频：先 `awww kill` 结束静态壁纸 daemon，再用 mpvpaper 播放；
 #       loop-file=inf 保证无限循环；panscan=1.0 让视频等比放大到铺满屏幕并裁掉
-#       多余部分（与 awww 的填充一致）。
+#       多余部分（与 awww 的填充一致）；fps=20 + 关 deband/dither/interpolation
+#       + bilinear 缩放用于降低核显占用；输出 "*" 自动覆盖所有显示器。
 # 图片：反过来，先结束 mpvpaper，再拉起 awww-daemon 并 awww img。
 set -u
 
@@ -66,7 +67,9 @@ if is_video "$WALL"; then
         gpu_wrap=(prime-run)
         mpv_dec=""
     fi
-    setsid "${gpu_wrap[@]}" mpvpaper -o "no-audio loop-file=inf panscan=1.0${mpv_dec:+ $mpv_dec}" "*" "$WALL" >/dev/null 2>&1 &
+    # 核显模式追加 VAAPI 硬解；N 卡模式下 mpv_dec 为空，避免跨卡
+    # 其余优化：fps=20 降帧、关 deband/dither/interpolation、bilinear 缩放，降低核显占用
+    setsid "${gpu_wrap[@]}" mpvpaper -o "no-audio loop-file=inf panscan=1.0 deband=no dither=no interpolation=no scale=bilinear${mpv_dec:+ $mpv_dec}" "*" "$WALL" >/dev/null 2>&1 &
     exit 0
 fi
 

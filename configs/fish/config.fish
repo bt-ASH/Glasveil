@@ -337,3 +337,7 @@ if not string match -q '/dev/pts/*' -- (tty)
     set -gx LANG en_US.UTF-8
 end
 
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/ash/.local/bin" $PATH
