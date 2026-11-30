@@ -27,8 +27,9 @@ matugen 取色模板与脚本，以及几个自己写的小工具（星环启动
   `Mod+W` 壁纸选择器 / `Mod+Shift+G` 壁纸画廊，配色由 matugen 渲染
 - **`Mod+W` 壁纸选择器**：全屏九条竖版卡片、零控件，选中只加 2px 薄荷描边；
   底图连同 9 个条位的投影由 `tools/make-picker-bg.py` 预先烤进 JPEG，与 rofi 窗口 1:1 对齐
-- **指针键位层**：`ydotool` 把 `Alt+H/J/K/L`（移动）、`Alt+S`/`Alt+X`（左右键）、
-  `Alt+,`/`Alt+.`（滚动）绑到键盘
+- **指针键位层**：`ydotool` 的 `H/J/K/L` 同时绑了 `Mod+`（物理 Alt）和 `Alt+`（物理 Win）两套；
+  `Alt+S`/`Alt+X`（左右键）、`Alt+,`/`Alt+.`（滚动）仍是物理 Win；
+  原 `Mod+J/K` 窗口焦点移到 `Mod+Shift+J/K`，`Mod+L` 锁屏移到 `Mod+Shift+L`
 - **Sweep 缓存清理**：勾选式 TUI，支持干跑、白名单围栏
 - **eww 胶囊状态栏**：透明底、胶囊模块、工作区选中态 primary 淡染
 - **电池保护**：开机锁 80% 充电阈值（需一次性 root 配置）

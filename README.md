@@ -27,8 +27,9 @@ light/dark toggle, eye comfort, battery protection, floating/tiled focus switchi
   `Mod+W` wallpaper picker / `Mod+Shift+G` wallpaper gallery, with colors rendered by matugen
 - **`Mod+W` wallpaper picker**: nine fullscreen vertical cards, zero widgets; selected item only gets a 2px mint outline;
   the background image along with the shadows of the nine strips is pre-baked into a JPEG by `tools/make-picker-bg.py`, aligned 1:1 with the rofi window
-- **Pointer keybinding layer**: `ydotool` binds `Alt+H/J/K/L` (movement), `Alt+S`/`Alt+X` (left/right click),
-  `Alt+,`/`Alt+.` (scroll) to the keyboard
+- **Pointer keybinding layer**: `ydotool` binds `H/J/K/L` under both `Mod+` (physical Alt) and `Alt+` (physical Win);
+  `Alt+S`/`Alt+X` (left/right click), `Alt+,`/`Alt+.` (scroll) remain physical Win;
+  window focus moved to `Mod+Shift+J/K`, lock moved to `Mod+Shift+L`
 - **Sweep cache cleanup**: checkbox-style TUI, supports dry-run and whitelist fencing
 - **eww capsule status bar**: transparent background, capsule modules, primary-tinted active workspace state
 - **Battery protection**: locks the charge threshold at 80% on boot (requires one-time root configuration)

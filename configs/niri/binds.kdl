@@ -28,7 +28,7 @@ binds {
     Mod+Shift+R { spawn "niri" "msg" "action" "load-config-file"; }
 
     // 锁定屏幕 / Lock the screen
-    Mod+L { spawn-sh "hyprlock -c ~/.config/niri/hyprlock.conf || swaylock"; }
+    Mod+Shift+L { spawn-sh "hyprlock -c ~/.config/niri/hyprlock.conf || swaylock"; }
 
     // 显示快捷键提示覆盖层 / Show interactive hotkey overlay
     Mod+Slash { show-hotkey-overlay; }
@@ -75,11 +75,11 @@ binds {
     // -------------------------------------------------------------------------
     // 智能焦点导航 (达到边缘时自动穿透跨屏与跨工作区) / Smart focus
     // 列 / 窗口焦点快速切换 / Column & window focus
-    // Vim 风格方向焦点（等价 dotfile-niri 的 Mod+H/J/K/L），并在浮动/平铺之间来回切换
+    // Vim 风格方向焦点（Mod+H/J/K/L 让给 ydotool 指针层，焦点改用 Mod+Shift+J/K）
     Mod+Z { spawn "~/.config/niri/scripts/niri-focus.sh" "focus-column-left"; }
     Mod+C { spawn "~/.config/niri/scripts/niri-focus.sh" "focus-column-right"; }
-    Mod+J { spawn "~/.config/niri/scripts/niri-focus.sh" "focus-window-down"; }
-    Mod+K { spawn "~/.config/niri/scripts/niri-focus.sh" "focus-window-up"; }
+    Mod+Shift+J { spawn "~/.config/niri/scripts/niri-focus.sh" "focus-window-down"; }
+    Mod+Shift+K { spawn "~/.config/niri/scripts/niri-focus.sh" "focus-window-up"; }
     // 想要「滚动窗口内容」而不是切窗口：Alt+, / Alt+.（见第 6 节 ydotool 键盘滚轮）
     // 键盘鼠标层（指针移动 / 左键 / 滚动）也都在第 6 节。
 
@@ -205,7 +205,8 @@ binds {
     // 键盘鼠标层（ydotool 注入真实 EV_REL / BTN 事件，落在光标处）
     // 本机由 ~/.local/bin/ydotool（master 708e96f 自编译）+ 用户服务 ydotool.service 提供。
     // 注意 keyd 把左右 Alt/Super 对调了：niri 的 Alt == 键盘上印着 Super/Win 的那颗键，
-    // 所以下面所有「Alt+X」物理上都要按 Win+X。想整层换成 Ctrl 前缀就批量替换 Alt+ 即可。
+    // 所以「Alt+X」物理上是 Win+X；而「Mod+X」物理上是键盘上印着 Alt 的那颗键。
+    // 下面同时提供 Mod+H/J/K/L（物理 Alt）和 Alt+H/J/K/L（物理 Win）两套，按哪颗都能动。
     // ===========================================================
 
     // 指针移动：Alt+H/J/K/L = 左/下/上/右；每格像素数就写在下面对应参数里，可直接改大改小
@@ -214,6 +215,12 @@ binds {
     Alt+J cooldown-ms=20 hotkey-overlay-title="指针下移 Pointer Down (ydotool)"  { spawn "ydotool" "mousemove" "-x" "0" "-y" "25"; }
     Alt+K cooldown-ms=20 hotkey-overlay-title="指针上移 Pointer Up (ydotool)"    { spawn "ydotool" "mousemove" "-x" "0" "-y" "-25"; }
     Alt+L cooldown-ms=20 hotkey-overlay-title="指针右移 Pointer Right (ydotool)" { spawn "ydotool" "mousemove" "-x" "25" "-y" "0"; }
+
+    // 物理 Alt 直接可用的同一组指针键（Mod = keyd 后的物理 Alt）
+    Mod+H cooldown-ms=20 hotkey-overlay-title="指针左移 Pointer Left (physical Alt+H)"  { spawn "ydotool" "mousemove" "-x" "-25" "-y" "0"; }
+    Mod+J cooldown-ms=20 hotkey-overlay-title="指针下移 Pointer Down (physical Alt+J)"  { spawn "ydotool" "mousemove" "-x" "0" "-y" "25"; }
+    Mod+K cooldown-ms=20 hotkey-overlay-title="指针上移 Pointer Up (physical Alt+K)"    { spawn "ydotool" "mousemove" "-x" "0" "-y" "-25"; }
+    Mod+L cooldown-ms=20 hotkey-overlay-title="指针右移 Pointer Right (physical Alt+L)" { spawn "ydotool" "mousemove" "-x" "25" "-y" "0"; }
 
     // 鼠标按键：0xC0=左键 0xC1=右键 0xC2=中键（0x40/0x80 = 只按下/只抬起）
     // repeat=false 防止按住连点
@@ -279,6 +286,7 @@ binds {
     // -------------------------------------------------------------------------
     // 交互式区域截图并进入 satty 标注 / Interactive region screenshot + annotate
     Mod+Shift+S { spawn "~/.config/niri/scripts/edit-screenshot.sh"; }
+    Mod+Shift+P { screenshot; }
 
     // 交互式截图（niri 原生）/ Interactive screenshot
     // 截取整个显示器屏幕 / Fullscreen screenshot

@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Changed
+- **指针键位同时支持物理 Alt**：`binds.kdl` 新增 `Mod+H/J/K/L` 触发 ydotool；
+  原 `Mod+J/K` 窗口焦点移到 `Mod+Shift+J/K`，`Mod+L` 锁屏移到 `Mod+Shift+L`；
+  `Alt+H/J/K/L`（物理 Win）保留，`Mod+Ctrl+J/K` 窗口高度不变。
 - **niri 性能优化（移植自 Nyxuri）**：`rules.kdl` 增加浏览器按需 VRR 规则，以及游戏/模拟器
   超级规则（VRR、`opacity 1.0`、`blur false`、圆角 0、不裁剪、无阴影/边框 → direct scanout）；
   配合 `monitor__custom__.kdl` 的 `variable-refresh-rate on-demand=true` 生效。

@@ -2,8 +2,8 @@
 
 > 生成时间：2026-11-29（Asia/Shanghai）
 > 仓库：`/home/ash/Glasveil`，远端 `git@github.com:bt-ASH/Glasveil.git`
-> HEAD：`af762b3 update binds.kdl`，最新 tag：`v1.5.3`
-> `./install.sh version` 当前输出：`1.5.3+1-dirty`
+> HEAD：`36b9be1 fix mpvpaper占用大的问题`，最新 tag：`v1.5.3`
+> `./install.sh version` 当前输出：`1.5.3+3-dirty`
 > 分支：`main`，跟踪 `origin/main`，当前与远端同步
 
 本文档面向接手本仓库的另一个 AI/开发者，尽量写到文件和行号，方便直接定位。
@@ -14,10 +14,9 @@
 ## 0. 快速结论（TL;DR）
 
 - 这是 **一套自用 niri 桌面的完整配置快照**，不是发行版安装器；GPL-3.0。
-- 当前工作区只有 3 个未提交项：
-  - `configs/fish/config.fish`：Antigravity CLI 安装器追加的 `PATH` 行（第 342–343 行）
-  - `configs/kitty/kitty.conf`：多了一个空行（约第 146 行）
-  - `HANDOFF.md`：本文件，未跟踪
+- 当前工作区有未提交改动，完整列表见 5.7；主要是：
+  - `configs/niri/binds.kdl`：指针键位同时支持物理 Alt（`Mod+H/J/K/L`），焦点/锁屏挪到 Shift
+  - `README.md`、`README.zh-CN.md`、`CHANGELOG.md`、`HANDOFF.md`：文档随本次改动更新
 - `tests/check.sh` 全部通过；`niri validate -c ~/.config/niri/config.kdl` 通过。
 - 当前 niri 实际跑在 **Intel 核显**（`renderD128 -> i915`），不是 940MX。
   `configs/niri/config.kdl:78-82` 的 `renderD129` 调试块已注释（commit `6679076`）。
@@ -45,7 +44,7 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 - 安装/部署/备份/回滚：`install.sh`
 
 **当前阶段**：可日常使用的个人配置快照，已有 `v1.5.3` tag 和 GitHub CI（仅静态检查）。
-没有发行版级安装器、没有运行时集成测试、没有跨机器验证。仓库 385 个受跟踪文件。
+没有发行版级安装器、没有运行时集成测试、没有跨机器验证。仓库 387 个受跟踪文件。
 
 **近期提交（由旧到新）**：
 
@@ -56,7 +55,9 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 | `dc5b184` | fuzzel 彻底移除、rofi 电源菜单、niri quick-switch 改 rofi、wallpaper-apply GPU 逻辑 |
 | `6679076` | niri 占用优化：xray blur、浏览器/游戏 VRR、direct scanout 规则；同时把 renderD129 注释掉 |
 | `9c67c95` | matugen 生成配色更新 |
-| `af762b3` | lock-screen/swayidle、hyprlock、kitty 配置、binds 等更新（当前 HEAD） |
+| `af762b3` | lock-screen/swayidle、hyprlock、kitty 配置、binds 等更新 |
+| `c82cdb7` | HANDOFF 入库、fish/kitty、`edit-screenshot-window.sh`、mpvpaper 降占用参数 |
+| `36b9be1` | `.gitignore` 更新（当前 HEAD） |
 
 ---
 
@@ -82,7 +83,7 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 | 文件 | 说明 |
 |---|---|
 | `config.kdl` | 主配置。include 顺序：monitor 5、monitor__custom__ 7、effects 9、input__custom__ 11、layout 13、glow 15、animations 19、rules 21、binds 23、`__custom__.kdl` 121。启动项在 44–59（polkit、nm-applet、xwayland-satellite、glava、awww-daemon、fcitx5、restore-wallpaper、kitty-cube-tune、battery-care、swayidle、toggle-eyecare --sync）。`prefer-no-csd` 在 68。`debug.render-drm-device` 在 78–82，当前注释 |
-| `binds.kdl` | 307 行，主键位。`Mod+L` 31（hyprlock）、`Mod+Return` 39、`Mod+X` 47（powermenu）、`Mod+N` 53（EyeCare）、`Mod+Shift+N` 56（明暗）、`Mod+Shift+A` 16（Orbit）、`Mod+Shift+Q` 25（quit）；ydotool 层 205–226 |
+| `binds.kdl` | 317 行，主键位。`Mod+Shift+L` 31（hyprlock）、`Mod+Return` 39、`Mod+X` 47（powermenu）、`Mod+N` 53（EyeCare）、`Mod+Shift+N` 56（明暗）、`Mod+Shift+A` 16（Orbit）、`Mod+Shift+Q` 25（quit）、`Mod+Shift+J/K` 81–82（窗口焦点）；ydotool 层 205–230（`Alt+H/J/K/L` + `Mod+H/J/K/L`） |
 | `__custom__.kdl` | 个人键位：`Mod+R` 23（rofi drun）、`Mod+V` 27（剪贴板）、`Mod+W` 31（wallsel）、`Mod+Shift+G` 36（Steam 画廊） |
 | `rules.kdl` | 442 行。旧《鸣潮》规则在 177 起；性能块 351 起：浏览器 VRR 362–371，游戏/模拟器超级规则 382–430（`opacity 1.0` 428、`blur false` 430、圆角 0/不裁剪 434 起） |
 | `effects_normal.kdl` | 玻璃开：`blur true` 9、`xray true` 10、`blur { passes 3... }` 14–19、app 玻璃白名单 21 起 |
@@ -113,6 +114,7 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 | `niri-pick` | rofi 提取窗口信息/取色；已去掉 fuzzel 兜底 |
 | `niri-binds` | 扫描 kdl 生成快捷键菜单；无终端时回退 rofi dmenu |
 | `niri-quick-switch.py` | 窗口速切，从 fuzzel 改成 rofi（`-format` 文本匹配；当前未绑定键） |
+| `edit-screenshot-window.sh` | 截当前窗口并进 satty 标注（`Alt+Shift+P`；c82cdb7 新增） |
 | `niri-brightness.sh` / `niri-volume.sh` | 亮度/音量 |
 | `battery-care.sh` | 80% 充电阈值 |
 | `clean-cache.py` | Sweep 缓存清理 TUI（派生自 Nyxuri clean.py） |
@@ -165,7 +167,7 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 
 | 脚本 | 说明 |
 |---|---|
-| `wallpaper-apply.sh` | 壁纸总入口。MIME 判断 16、视频 38、GPU 选择 52–69、图片 73–80 |
+| `wallpaper-apply.sh` | 壁纸总入口。MIME 判断 16、视频 38、GPU 选择 53–72、图片 76–83；mpvpaper 追加 `deband=no dither=no interpolation=no scale=bilinear` 降占用 |
 | `wallpaper-frame.sh` | 视频/动图取首帧；缓存 27、ffmpeg 33 |
 | `wallpaper-post.sh` | 应用壁纸后写回 waypaper `wallpaper=`，执行 `post_command`；32–43 |
 | `wallpicker.sh` | rofi 壁纸选择器；v4 缓存 13、STRIP_W/H 15–16、magick 52–62、rofi 104 |
@@ -281,8 +283,8 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 
 - include 分层：monitor/effects/input/layout/glow/animations/rules/binds/__custom__。
 - 键位：Mod+R/V/W/Shift+G（rofi）、Mod+N（EyeCare）、Mod+Shift+N（明暗）、
-  Mod+L（锁屏）、Mod+X（电源菜单）、Mod+Shift+A（Orbit）、Mod+Shift+Q（退出）、
-  Mod+Return（kitty）。
+  Mod+Shift+L（锁屏）、Mod+X（电源菜单）、Mod+Shift+A（Orbit）、Mod+Shift+Q（退出）、
+  Mod+Return（kitty）、Mod+Shift+J/K（窗口焦点）、Mod+H/J/K/L（指针）。
 - 窗口规则：圆角/边框/透明、app 白名单、游戏规则、VRR 浏览器/游戏、direct scanout。
 - 外观切换：`effects.kdl` 软链 + `toggle-eyecare.sh`；Normal 玻璃、EyeCare 关模糊+5500K。
 - 性能优化（commit `6679076`）：
@@ -294,7 +296,7 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
   - `monitor__custom__.kdl:27` `variable-refresh-rate on-demand=true`
     ⚠️ 但 DP-1 报告 **VRR not supported**，所以本机是空开关。
 - **已验证**：`niri validate` 通过；`Mod+N` 状态同步脚本 `--sync` 可自愈；
-  `ydotool` 层曾用注入事件验证（物理 Win+H 触发，物理 Alt+H 不触发）。
+  `ydotool` 层用注入事件验证过物理 Win+H 与物理 Alt+H 都能触发（2026-11-29 增加 Mod+ 别名后）。
 
 ### 4.3 rofi 外壳
 
@@ -322,7 +324,7 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
   - 图片：结束 mpvpaper，拉起 awww-daemon，`awww img`
   - 视频：结束 awww，`mpvpaper -o "no-audio loop-file=inf fps=20 panscan=1.0 deband=no dither=no interpolation=no scale=bilinear"`，
     核显模式追加 `hwdec=vaapi`；
-    可选 `prime-run`，根据 niri 实际 render node 自动选择（52–69）
+    可选 `prime-run`，根据 niri 实际 render node 自动选择（53–72）
   - `WALLPAPER_GPU=intel|nvidia|auto` 可强制
 - `wallpaper-frame.sh`：视频/webp 取首帧，`ffmpeg` 33，缓存 27。
 - `wallpaper-post.sh`：写回 waypaper `wallpaper=`，执行 `post_command`（32–43）。
@@ -422,19 +424,15 @@ Glasveil（/ˈɡlæsveɪl/，玻璃幕）是一套 **niri + Material You** 的�
 ### 5.7 当前未提交
 
 ```text
- M configs/fish/config.fish     # 342-343 Antigravity CLI 追加 PATH
- M configs/kitty/kitty.conf     # 约 146 行多一个空行
-?? HANDOFF.md
+ M CHANGELOG.md
+ M HANDOFF.md
+ M README.md
+ M README.zh-CN.md
+ M configs/niri/binds.kdl       # Mod+H/J/K/L 指针；焦点/锁屏挪到 Shift
 ```
 
-`configs/fish/config.fish` 的追加行：
-
-```fish
-# Added by Antigravity CLI installer
-set -gx PATH "/home/ash/.local/bin" $PATH
-```
-
-需要确认是否与已有 PATH 重复、是否要保留；`kitty.conf` 的空行可以忽略或提交。
+`configs/fish/config.fish` 与 `configs/kitty/kitty.conf` 的零散改动已在 `c82cdb7` 提交。
+`HANDOFF.md` 也已在 `c82cdb7` 入库，本次是在它之上继续修改（所以显示为 M，不再是 ??）。
 
 ---
 
@@ -480,7 +478,7 @@ set -gx PATH "/home/ash/.local/bin" $PATH
 
 ### 6.7 GPU 选择跟随 niri 渲染节点
 
-- `wallpaper-apply.sh:52-69` 从 niri 启动日志解析 `using as the render node`；
+- `wallpaper-apply.sh:53-72` 从 niri 启动日志解析 `using as the render node`；
   niri 在 Intel → 核显+VAAPI；niri 在 N 卡 → `prime-run` 且不用 VAAPI（避免跨卡）。
 - 设计目标：避免客户端与合成器跨 GPU dmabuf；本机因驱动 bug 退回 Intel。
 
@@ -494,9 +492,12 @@ set -gx PATH "/home/ash/.local/bin" $PATH
 
 ### 6.9 ydotool 指针层 + keyd 对调
 
-- `binds.kdl:205-226` 用 `Alt+H/J/K/L/S/X/,/.` 绑定 ydotool。
+- `binds.kdl:205-230` 用 `Alt+H/J/K/L/S/X/,/.` 与 `Mod+H/J/K/L` 绑定 ydotool。
 - `keyd` 配置把左右 Alt/Super 对调：物理 Alt = niri Mod，物理 Win = niri Alt。
-  所以实际要按 **物理 Win + H/J/K/L**；物理 Alt+H 是 `Mod+H`（无绑定）。
+  所以：
+  - `Mod+H/J/K/L` = 物理 Alt + H/J/K/L（2026-11-29 新增）
+  - `Alt+H/J/K/L` = 物理 Win + H/J/K/L（原有）
+  - 原 `Mod+J/K` 焦点已移到 `Mod+Shift+J/K`，`Mod+L` 锁屏已移到 `Mod+Shift+L`
 - `ydotool.service` 在 `~/.config/systemd/user/`，不在仓库；已改为
   `WantedBy=default.target graphical-session.target`，避免 niri 重启后 socket 消失。
 
@@ -623,8 +624,8 @@ systemctl --user restart ydotool.service
 
 ### 8.1 立即（清理与提交）
 
-1. 处理 3 个未提交项：确认 fish 的 Antigravity `PATH` 是否重复；kitty 空行提交或丢弃；
-   `HANDOFF.md` 入库。
+1. 处理未提交项（见 5.7）：确认 binds 的物理 Alt 指针键位改动保留；
+   README/CHANGELOG/HANDOFF 一起入库。
 2. 删除 `configs/niri/scripts/swayidle.sh.bak.20261118-230802`（仍被跟踪）。
 3. 给 `HANDOFF.md` 补一段“最近一次验证的命令输出”，再打 `v1.5.4` tag。
 
